@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6个卡片上下两行布局（每行3个）</title>
+  <style>
+    /* 外层固定尺寸盒子 - 核心布局容器 */
+    .fixed-box {
+      width: 910px;          /* 固定宽度 */
+      height: 500px;         /* 固定高度 */
+      display: flex;         /* 启用Flex布局 */
+      flex-wrap: wrap;       /* 自动换行（实现上下两行） */
+      gap: 10px;             /* 卡片之间的间距（水平+垂直），可自定义 */
+      padding: 10px;         /* 内边距，避免卡片贴边 */
+      border: 1px solid #ccc;/* 可选：边框，方便查看布局 */
+      box-sizing: border-box;/* 内边距/边框计入总尺寸，避免超出910x500 */
+      margin: 20px auto;     /* 居中显示 */
+      overflow: hidden;      /* 防止内容超出外层盒子 */
+    }
+
+    /* 单个卡片盒子（共6个） */
+    .card-item {
+      /* 宽度计算：总宽度 - 2个间距（3个卡片有2个间距），均分3列 */
+      width: calc((100% - 2 * 10px) / 3);
+      /* 高度计算：总高度 - 1个行间距（2行有1个间距），均分2行 */
+      height: calc((100% - 1 * 10px) / 2);
+      display: flex;         /* 卡片内部仍为上下布局 */
+      flex-direction: column;
+      gap: 5px;              /* 卡片内图片和文字的间距 */
+      box-sizing: border-box;
+    }
+
+    /* 卡片内图片区域 */
+    .box1 {
+      position: relative;
+      flex: 1;               /* 图片区域占卡片剩余高度，适配高度 */
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .box1 img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;     /* 图片等比填充，不拉伸变形 */
+    }
+
+    /* 图片左下文字（拆分+Flex间距） */
+    .text-left-bottom {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      margin: 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      text-shadow: 0 0 3px #000;
+      display: flex;
+      gap: 20px;             /* 替代&nbsp;的间距 */
+      align-items: center;
+    }
+
+    /* 图片右下文字 */
+    .text-right-bottom {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      margin: 0;
+      color: #fff;
+      font-size: 10px;
+      text-shadow: 0 0 3px #000;
+    }
+
+    /* 卡片内文字区域 */
+    .box2 {
+      flex: none;
+      padding: 5px 8px;
+    }
+    /* 标题文字（适配小卡片） */
+    .title-text {
+      margin: 0 0 1.5em 0;
+      line-height: 1.4;
+      color: #2c3e50;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;   /* 文字不换行，避免超出 */
+      overflow: hidden;      /* 超出隐藏 */
+      text-overflow: ellipsis;/* 超出显示省略号 */
+    }
+    /* 发布者文字（适配小卡片） */
+    .publisher-text {
+      margin: 0;
+      line-height: 1.4;
+      color: #7f8c8d;
+      font-size: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <!-- 外层固定尺寸盒子 -->
+  <div class="fixed-box">
+    <!-- 第一行3个卡片 -->
+    <div class="card-item">
+      <div class="box1">
+        <img src="./img/21.avif" alt="主题图1">
+        <p class="text-left-bottom"><span>29.7万</span><span>2752</span></p>
+        <p class="text-right-bottom">29:47</p>
+      </div>
+      <div class="box2">
+        <p class="title-text">Links｜假如太阳不再升起</p>
+        <p class="publisher-text">linksphotograph· 9小时前</p>
+      </div>
+    </div>
+    <div class="card-item">
+      <div class="box1">
+        <img src="./img/21.avif" alt="主题图2">
+        <p class="text-left-bottom"><span>18.5万</span><span>1987</span></p>
+        <p class="text-right-bottom">15:32</p>
+      </div>
+      <div class="box2">
+        <p class="title-text">Links｜春日山野的浪漫</p>
+        <p class="publisher-text">linksphotograph· 7小时前</p>
+      </div>
+    </div>
+    <div class="card-item">
+      <div class="box1">
+        <img src="./img/21.avif" alt="主题图3">
+        <p class="text-left-bottom"><span>35.2万</span><span>4120</span></p>
+        <p class="text-right-bottom">32:15</p>
+      </div>
+      <div class="box2">
+        <p class="title-text">Links｜深海的蓝色梦境</p>
+        <p class="publisher-text">linksphotograph· 5小时前</p>
+      </div>
+    </div>
+    <!-- 第二行3个卡片 -->
+    <div class="card-item">
+      <div class="box1">
+        <img src="./img/21.avif" alt="主题图4">
+        <p class="text-left-bottom"><span>22.8万</span><span>2568</span></p>
+        <p class="text-right-bottom">21:48</p>
+      </div>
+      <div class="box2">
+        <p class="title-text">Links｜城市落日收集计划</p>
+        <p class="publisher-text">linksphotograph· 3小时前</p>
+      </div>
+    </div>
+    <div class="card-item">
+      <div class="box1">
+        <img src="./img/21.avif" alt="主题图5">
+        <p class="text-left-bottom"><span>19.3万</span><span>1789</span></p>
+        <p class="text-right-bottom">18:24</p>
+      </div>
+      <div class="box2">
+        <p class="title-text">Links｜雪山的纯白诗篇</p>
+        <p class="publisher-text">linksphotograph· 2小时前</p>
+      </div>
+    </div>
+    <div class="card-item">
+      <div class="box1">
+        <img src="./img/21.avif" alt="主题图6">
+        <p class="text-left-bottom"><span>40.1万</span><span>5321</span></p>
+        <p class="text-right-bottom">40:10</p>
+      </div>
+      <div class="box2">
+        <p class="title-text">Links｜星空下的旷野之歌</p>
+        <p class="publisher-text">linksphotograph· 1小时前</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

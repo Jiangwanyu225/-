@@ -1,0 +1,231 @@
+/* 触发登录的按钮样式 */
+        .login-trigger {
+            height: 36px;
+            width: 36px;
+            border: none;
+            background-color: #00a1d6;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* 弹窗遮罩层 - 覆盖整个屏幕 */
+        .login-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* 默认隐藏 */
+            display: none;
+            /* 让遮罩层在最底层，弹窗在上面 */
+            z-index: 11;
+        }
+
+        /* 登录弹窗容器 */
+        .login-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            /* 默认隐藏 */
+            display: none;
+            z-index: 12;
+            overflow: hidden;
+        }
+
+        /* 弹窗关闭按钮 */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 20px;
+            height: 20px;
+            border: none;
+            background: transparent;
+            font-size: 20px;
+            color: #999;
+            cursor: pointer;
+            line-height: 20px;
+            text-align: center;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        /* 登录内容容器 - 左右布局 */
+        .login-content {
+            display: flex;
+            padding: 30px;
+        }
+
+        /* 左侧二维码区域 */
+        .qrcode-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 50%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .qrcode-top-text {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .qrcode-img {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eee;
+        }
+
+        .qrcode-tip {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        /* 右侧登录表单区域 */
+        .form-area {
+            flex: 1;
+            padding-left: 30px;
+        }
+
+        /* 登录方式切换 */
+        .login-tabs {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .login-tabs span {
+            margin-right: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .login-tabs .active {
+            color: #00a1d6;
+            font-weight: bold;
+        }
+
+        /* 输入框样式 */
+        .form-item {
+            margin-bottom: 15px;
+        }
+
+        .form-item input {
+            width: 100%;
+            height: 40px;
+            padding: 0 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-item input::placeholder {
+            color: #ccc;
+        }
+
+        /* 忘记密码 */
+        .forget-pwd {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: #00a1d6;
+            cursor: pointer;
+        }
+
+        /* 按钮组 */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .register-btn {
+            flex: 1;
+            height: 40px;
+            border: 1px solid #00a1d6;
+            background-color: white;
+            color: #00a1d6;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            flex: 1;
+            height: 40px;
+            border: none;
+            background-color: #00a1d6;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* 其他登录方式 */
+        .other-login {
+            text-align: center;
+            margin-bottom: 20px;
+            white-space: nowrap;
+        }
+
+        .other-login-title {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .other-login-btn {
+            display: inline-block;
+            margin: 0 10px;
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .other-login-btn i {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+            vertical-align: middle;
+            border-radius: 50%;
+        }
+        .other-login-btn img {
+            width: 15px;
+            height: 15px;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        /* 底部提示文字 */
+        .bottom-tip {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .bottom-tip a {
+            color: #00a1d6;
+            text-decoration: none;
+        }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片布局示例（上下布局）</title>
+  <style>
+    /* 外层父盒子 - 核心修改：改为垂直上下布局 */
+    .parent-box {
+      display: flex;
+      flex-direction: column; /* 主轴改为垂直方向（上下） */
+      gap: 20px; /* 上下元素间距 */
+      padding: 20px;
+      border: 1px solid #ccc;
+      max-width: 600px; /* 调整宽度适配上下布局，更美观 */
+      margin: 20px auto;
+    }
+    /* 图片+文字子盒子 */
+    .box1 {
+      position: relative;
+      display: inline-block;
+      border-radius: 12px; /* 弧形边框半径 */
+      overflow: hidden; /* 保证弧形生效 */
+      width: 100%; /* 图片盒子占满父容器宽度 */
+    }
+    /* 图片样式：适配父容器宽度 */
+    .box1 img {
+      width: 100%; /* 改为100%适配父容器，替代固定300px */
+      height: auto;
+      display: block; /* 消除图片底部空隙 */
+    }
+    /* 左下文字 - 核心：添加Flex布局控制间距 */
+    .text-left-bottom {
+      position: absolute;
+      left: 15px;
+      bottom: 15px;
+      margin: 0;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      text-shadow: 0 0 5px #000; /* 文字阴影，提升可读性 */
+      display: flex; /* 启用Flex布局 */
+      gap: 40px; /* 控制两个数值的间距（可自定义，比如30px/50px） */
+      align-items: center; /* 垂直居中，视觉更协调 */
+    }
+    /* 右下文字 */
+    .text-right-bottom {
+      position: absolute;
+      right: 15px;
+      bottom: 15px;
+      margin: 0;
+      color: #fff;
+      font-size: 14px;
+      text-shadow: 0 0 5px #000;
+    }
+    /* 纯文字子盒子 */
+    .box2 {
+      flex: none; /* 取消剩余宽度占比，上下布局无需这个属性 */
+      padding: 15px;
+      border-radius: 8px;
+    }
+    /* 标题文字 - 可独立控制样式 */
+    .title-text {
+      margin: 0 0 1.5em 0; /* 底部间距设为1.5em（空一行的效果），可自定义 */
+      line-height: 1.6;
+      color: #2c3e50; /* 自定义标题颜色（深蓝） */
+      font-size: 18px; /* 自定义标题字号 */
+      font-weight: 600; /* 标题加粗 */
+    }
+    /* 发布者文字 - 可独立控制样式 */
+    .publisher-text {
+      margin: 0;
+      line-height: 1.6;
+      color: #7f8c8d; /* 自定义发布者文字颜色（浅灰） */
+      font-size: 14px; /* 自定义发布者字号 */
+    }
+    /* 最后一个段落取消底部间距（兜底） */
+    .box2 p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="parent-box">
+    <!-- 图片+文字区域（上） -->
+    <div class="box1">
+      <img src="./img/21.avif" alt="极夜主题图"> <!-- 替换为实际图片路径 -->
+      <!-- 关键修改：拆分文本为两个span，移除&nbsp; -->
+      <p class="text-left-bottom">
+        <span>29.7万</span>
+        <span>2752</span>
+      </p>
+      <p class="text-right-bottom">29:47</p>
+    </div>
+    <!-- 纯文字区域（下） -->
+    <div class="box2">
+      <p class="title-text">Links｜假如太阳不再升起</p>
+      <p class="publisher-text">linksphotograph· 9小时前</p>
+    </div>
+  </div>
+</body>
+</html>

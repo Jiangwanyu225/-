@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录弹窗示例</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 50px;
+        }
+
+        /* 触发登录的按钮样式 */
+        .login-trigger {
+            height: 36px;
+            width: 36px;
+            border: none;
+            background-color: #00a1d6;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* 弹窗遮罩层 - 覆盖整个屏幕 */
+        .login-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* 默认隐藏 */
+            display: none;
+            /* 让遮罩层在最底层，弹窗在上面 */
+            z-index: 999;
+        }
+
+        /* 登录弹窗容器 */
+        .login-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            /* 默认隐藏 */
+            display: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        /* 弹窗关闭按钮 */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 20px;
+            height: 20px;
+            border: none;
+            background: transparent;
+            font-size: 20px;
+            color: #999;
+            cursor: pointer;
+            line-height: 20px;
+            text-align: center;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        /* 登录内容容器 - 左右布局 */
+        .login-content {
+            display: flex;
+            padding: 30px;
+        }
+
+        /* 左侧二维码区域 */
+        .qrcode-area {
+            width: 200px;
+            text-align: center;
+            padding-right: 30px;
+            border-right: 1px solid #eee;
+        }
+
+        .qrcode-img {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 10px;
+            background-color: #f5f5f5; /* 占位，实际替换为二维码图片 */
+        }
+
+        .qrcode-tip {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 右侧登录表单区域 */
+        .form-area {
+            flex: 1;
+            padding-left: 30px;
+        }
+
+        /* 登录方式切换 */
+        .login-tabs {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .login-tabs span {
+            margin-right: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .login-tabs .active {
+            color: #00a1d6;
+            font-weight: bold;
+        }
+
+        /* 输入框样式 */
+        .form-item {
+            margin-bottom: 15px;
+        }
+
+        .form-item input {
+            width: 100%;
+            height: 40px;
+            padding: 0 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-item input::placeholder {
+            color: #ccc;
+        }
+
+        /* 忘记密码 */
+        .forget-pwd {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: #00a1d6;
+            cursor: pointer;
+        }
+
+        /* 按钮组 */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .register-btn {
+            flex: 1;
+            height: 40px;
+            border: 1px solid #00a1d6;
+            background-color: white;
+            color: #00a1d6;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            flex: 1;
+            height: 40px;
+            border: none;
+            background-color: #00a1d6;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* 其他登录方式 */
+        .other-login {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .other-login-title {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .other-login-btn {
+            display: inline-block;
+            margin: 0 10px;
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .other-login-btn i {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+            vertical-align: middle;
+            border-radius: 50%;
+        }
+
+        .wechat i {
+            background-color: #07c160;
+        }
+
+        .weibo i {
+            background-color: #e81828;
+        }
+
+        .qq i {
+            background-color: #12b7f5;
+        }
+
+        /* 底部提示文字 */
+        .bottom-tip {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .bottom-tip a {
+            color: #00a1d6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 触发登录的按钮 -->
+    <button class="login-trigger">登录</button>
+
+    <!-- 弹窗遮罩层 -->
+    <div class="login-mask"></div>
+
+    <!-- 登录弹窗 -->
+    <div class="login-modal">
+        <!-- 关闭按钮 -->
+        <button class="close-btn">×</button>
+        
+        <!-- 登录内容 -->
+        <div class="login-content">
+            <!-- 左侧二维码区域 -->
+            <div class="qrcode-area">
+                <div class="qrcode-img">二维码占位</div>
+                <p class="qrcode-tip">请使用哔哩哔哩客户端<br>扫码登录或扫码下载APP</p>
+            </div>
+
+            <!-- 右侧表单区域 -->
+            <div class="form-area">
+                <!-- 登录方式切换 -->
+                <div class="login-tabs">
+                    <span class="active">密码登录</span>
+                    <span>短信登录</span>
+                </div>
+
+                <!-- 登录表单 -->
+                <div class="form-item">
+                    <input type="text" placeholder="请输入账号">
+                </div>
+                <div class="form-item">
+                    <input type="password" placeholder="请输入密码">
+                </div>
+
+                <!-- 忘记密码 -->
+                <div class="forget-pwd">忘记密码？</div>
+
+                <!-- 按钮组 -->
+                <div class="btn-group">
+                    <button class="register-btn">注册</button>
+                    <button class="login-btn">登录</button>
+                </div>
+
+                <!-- 其他登录方式 -->
+                <div class="other-login">
+                    <div class="other-login-title">其他方式登录</div>
+                    <div>
+                        <span class="other-login-btn wechat"><i></i>微信登录</span>
+                        <span class="other-login-btn weibo"><i></i>微博登录</span>
+                        <span class="other-login-btn qq"><i></i>QQ登录</span>
+                    </div>
+                </div>
+
+                <!-- 底部提示 -->
+                <div class="bottom-tip">
+                    未注册过哔哩哔哩的手机号，我们将自动帮你注册账号<br>
+                    登录或完成注册即代表你同意 <a href="#">用户协议</a> 和 <a href="#">隐私政策</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取元素
+        const loginTrigger = document.querySelector('.login-trigger');
+        const loginMask = document.querySelector('.login-mask');
+        const loginModal = document.querySelector('.login-modal');
+        const closeBtn = document.querySelector('.close-btn');
+
+        // 打开弹窗
+        function openModal() {
+            loginMask.style.display = 'block';
+            loginModal.style.display = 'block';
+            // 禁止页面滚动
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            loginMask.style.display = 'none';
+            loginModal.style.display = 'none';
+            // 恢复页面滚动
+            document.body.style.overflow = 'auto';
+        }
+
+        // 绑定事件
+        loginTrigger.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        loginMask.addEventListener('click', closeModal); // 点击遮罩层关闭弹窗
+
+        // 可选：阻止弹窗内部点击触发遮罩层关闭
+        loginModal.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // 可选：密码登录/短信登录切换（简单示例）
+        const tabItems = document.querySelectorAll('.login-tabs span');
+        tabItems.forEach(item => {
+            item.addEventListener('click', function() {
+                tabItems.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                // 这里可扩展：切换表单内容（密码框/验证码框）
+            });
+        });
+    </script>
+</body>
+</html>

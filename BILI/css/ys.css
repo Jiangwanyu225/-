@@ -1,0 +1,797 @@
+/* 全局样式：修复语法错误 + 优化布局计算 */
+* {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    box-sizing: border-box; /* 核心优化：避免padding/border撑大盒子，无无效代码 */
+}
+
+/* ========== top 模块 ========== */
+/* 验证点：100%宽度、160px高度、橙色背景；子元素垂直居中，topleft/搜索框/topright 布局和原float一致 */
+
+/* top模块：靠上对齐 + topleft靠左 + topright靠右 */
+.top {
+    width: 100%;
+    height: 160px;
+    background:
+        linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.0)), /* 上暗下亮的渐变遮罩 */
+        url('../img/2.jpg');
+    background-position: center;
+    background-size: cover;
+    display: flex; 
+    align-items: flex-start; /* 内部元素靠上对齐 */
+    justify-content: flex-start;
+    padding: 10px 10px 0; /* 顶部留10px间距，视觉更舒适（可根据需求调整为0） */
+    position: relative;
+    z-index: 1;
+}
+
+.bilibili-logo {
+    /* 绝对定位：脱离文档流，精准控制位置 */
+    position: absolute;
+    left: 160px; /* 距离左侧20px，可根据需求微调 */
+    bottom: 10px; /* 距离底部20px，左下方核心参数 */
+    width: 170px;
+    height: auto; /* 高度自适应，保证比例不变形 */
+    opacity: 0.95;
+    z-index: 2;
+}
+
+.topleft {
+    width: 700px;
+    height: 60px;
+    background-color: transparent;
+    display: flex;
+    align-items: flex-start; /* 保留：topleft内部li整体垂直居中 */
+    padding-top: 2px; 
+}
+
+/* 关键修改：li 开启Flex，让内部SVG+文字垂直居中 */
+.topleft li {
+    height: 60px;
+    margin-right: 20px;
+    color: #fff;
+    display: flex; /* 核心：li内部元素用Flex排列 */
+    align-items: flex-start; /* 垂直居中（SVG+文字） */
+    justify-content: flex-start; /* 水平左对齐（符合视觉习惯） */
+    padding-top: 10px;
+    font-size: 14px;
+}
+
+/* 首页图标样式 */
+.zhuzhan-icon {
+    display: inline-block;
+    margin-right: 4px; /* 图标与文字间距，可调整 */
+    color: #fff; /* 图标颜色（和文字一致） */
+    /* 可选：固定SVG尺寸，避免变形 */
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    margin-top: 1px;
+}
+
+/* 下载客户端图标样式 */
+.download-icon {
+    display: inline-block;
+    margin-right: 4px; /* 图标与文字间距，和首页图标保持一致 */
+    color: #fff; /* 继承/指定白色，和文字颜色统一 */
+    width: 16px; /* 匹配 SVG 本身的宽度，避免变形 */
+    height: 16px; /* 匹配 SVG 本身的高度，避免变形 */
+    vertical-align: middle;
+    margin-top: 3px;
+}
+
+.topipu {
+    width: 500px;
+    height: 40px;
+    border-radius: 10px;
+    margin: 0 10px;
+    flex-shrink: 0;
+    /* 核心：Flex布局让input和SVG对齐 */
+    display: flex;
+    align-items: center; /* 垂直居中（SVG和输入框文字对齐） */
+    padding: 0 12px; /* 左右内边距，给SVG留空间 */
+    background: #fff; /* 搜索框背景色（原input默认白色） */
+    box-sizing: border-box;
+}
+
+/* 搜索框输入框：去掉边框，占满剩余宽度 */
+.topipu-input {
+    flex: 1; /* 占满父容器剩余宽度 */
+    height: 100%;
+    border: none; /* 去掉默认边框 */
+    outline: none; /* 去掉聚焦边框 */
+    font-size: 14px; /* 可选：统一文字大小 */
+    background: transparent; /* 透明背景，继承父容器 */
+}
+
+/* 搜索图标：固定在右侧，水平+垂直居中 */
+.search-icon {
+    width: 17px;
+    height: 17px;
+    color: #999; /* 图标颜色（可自定义） */
+    flex-shrink: 0; /* 防止图标被压缩 */
+    margin-left: 8px; /* 图标与输入框文字的间距 */
+}
+
+.topright {
+    width: 486px;
+    height: 60px;
+    background-color: transparent;
+    display: flex;
+    margin-left: auto; /* 强制靠右 */
+    align-items: flex-start; /* 保留：topleft内部li整体垂直居中 */
+    padding-top: 2px; 
+}
+
+.topright li {
+    height: 60px;
+    margin-right: 20px;
+    color: #fff;
+    display: flex; /* 核心：li内部元素用Flex排列 */
+    align-items: flex-start; /* 垂直居中（SVG+文字） */
+    justify-content: flex-end; /* 水平右对齐（符合视觉习惯） */
+    padding-top: 10px;
+    font-size: 14px;
+    width: 100px;
+    white-space: nowrap;
+}
+
+/*登录图标*/
+.topright li.login-li {
+    background-color: #00aeec;
+    border-radius: 18px; /* 圆角 */
+    width: 36px !important; /* 强制90px宽度，覆盖父级li的100px */
+    height: 36px;
+    margin-left: 4px; 
+    margin-right: 0; /* 覆盖父级li的20px右侧间距，避免挤占 */
+    flex-shrink: 0; /* 核心：禁止Flex收缩，宽度不再被挤压 */
+    
+    /* 水平布局（图标左+文字右） */
+    display: flex !important; /* 强制覆盖父级li的flex-direction:column */
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px;
+    margin-right: 15px;
+    
+    /* 文字样式：白色 + 取消偏移 */
+    color: #fff !important;
+    transform: none !important; /* 取消其他li的translateY(-15px) */
+    padding-top: 0 !important; /* 覆盖父级li的padding-top:10px */
+    line-height: 1.2;
+    cursor: pointer;
+    /* 补充：强制盒模型，避免padding/border影响宽度 */
+    box-sizing: border-box;
+}
+
+.login-btn {
+    background: transparent;
+    border: none;
+    color:inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* 大会员图标样式 */
+.topright li.vip-li {
+    flex-direction: column;
+    gap: 0px;
+    padding-top: 8px;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-15px);
+}
+
+.topright li .vip-li .right-entry-icon {
+    width: 18px;
+    height: 18px;
+    color: #fff;
+    display: block;
+}
+
+/*消息图标*/
+.topright li.msg-li {
+    flex-direction: column; 
+    gap: 0px;
+    padding-top: 8px;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-15px);
+}
+
+.topright li.msg-li .right-entry-icon {
+    width: 18px;
+    height: 18px;
+    color: #fff;
+    display: block;
+}
+
+/*动态图标*/
+.topright li.dynamic-li {
+    flex-direction: column; 
+    gap: 0px;
+    padding-top: 8px;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-15px);
+}
+
+.topright li.dynamic-li .right-entry-icon {
+    width: 18px;
+    height: 18px;
+    color: #fff;
+    display: block;
+}
+
+/*收藏图标*/
+.topright li.collect-li {
+    flex-direction: column; 
+    gap: 0px;
+    padding-top: 8px;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-15px);
+}
+
+.topright li.collect-li .right-entry-icon {
+    width: 18px;
+    height: 18px;
+    color: #fff;
+    display: block;
+}
+
+/*历史图标*/
+.topright li.history-li {
+    flex-direction: column; 
+    gap: 0px;
+    padding-top: 8px;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-15px);
+}
+
+.topright li.history-li .right-entry-icon {
+    width: 18px;
+    height: 18px;
+    color: #fff;
+    display: block;
+}
+
+/*创作中心图标*/
+.topright li.create-li {
+    flex-direction: column; 
+    gap: 0px;
+    padding-top: 8px;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-15px);
+}
+
+.topright li.create-li .right-entry-icon {
+    width: 18px;
+    height: 18px;
+    color: #fff;
+    display: block;
+}
+
+/*投稿图标*/
+.topright li.submit-li {
+    background-color: #ff729d; /* 粉色背景 */
+    border-radius: 8px; /* 圆角 */
+    width: 90px !important; /* 强制90px宽度，覆盖父级li的100px */
+    height: 40px;
+    margin-left: 4px; 
+    margin-right: 0 !important; /* 覆盖父级li的20px右侧间距，避免挤占 */
+    flex-shrink: 0; /* 核心：禁止Flex收缩，宽度不再被挤压 */
+    
+    /* 水平布局（图标左+文字右） */
+    display: flex !important; /* 强制覆盖父级li的flex-direction:column */
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px; 
+    
+    /* 文字样式：白色 + 取消偏移 */
+    color: #fff !important;
+    transform: none !important; /* 取消其他li的translateY(-15px) */
+    padding-top: 0 !important; /* 覆盖父级li的padding-top:10px */
+    line-height: 1.2;
+    cursor: pointer;
+    /* 补充：强制盒模型，避免padding/border影响宽度 */
+    box-sizing: border-box;
+    transform: translateY(-15px);
+}
+
+/* 你的投稿SVG图标样式适配 */
+.topright li.submit-li .submit-icon {
+    width: 14px; /* 缩小SVG到14px（适配按钮大小，原18px太大） */
+    height: 14px;
+    color: #fff; /* 图标白色，和粉色背景对比 */
+    display: block;
+    /* 可选：微调图标位置（若偏上/下） */
+    /* margin-top: 1px; */
+}
+
+/* ========== main 容器 ========== */
+/* 验证点：1520px宽、水平居中，作为子模块的父容器 */
+.main {
+    width: 1520px;
+    margin: auto; /* 水平居中，和原布局一致 */
+}
+
+/* ========== meu 模块 ========== */
+/* 验证点：1520px宽、100px高、橙色背景、上间距10px；子元素垂直居中，布局和原float一致 */
+.meu {
+    width: 1520px;
+    height: 100px;
+    background: #fff;
+    margin-top: 10px; /* 保留原间距 */
+    display: flex; /* 替代float的核心 */
+    align-items: center; /* 子元素垂直居中 */
+}
+
+/*动态，热门*/
+.meuleft {
+    width: 130px;
+    height: 100px;
+    background: #fff;
+    margin-left: 10px;
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items:flex-end;
+}
+
+.meuleft li {
+    width: 80px;
+    padding: 8px 0;
+    background: #fff;
+    margin: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-10px);
+}
+
+.svg-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    overflow: hidden;
+}
+
+.svg-circle svg {
+    width: 20px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+.dynamic-circle {
+    background-color: #ff9d00;
+}
+
+.hot-circle {
+    background-color: #ff678f;
+}
+
+.meucenter {
+    width: 1100px;
+    height: 100px;
+    background: #ffffff;
+    margin-left: 10px;
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    padding: 0 5px;
+}
+
+.meucenter li {
+    width: 80px;
+    height: 30px;
+    background: #f6f7f8;
+    margin: 5px; /* 保留原间距 */
+    border-radius: 5px; /* 保留原圆角 */
+    text-align: center; /* 文字水平居中（满足你的需求） */
+    line-height: 30px; /* 文字垂直居中（满足你的需求） */
+    color: #61666d;
+}
+
+/* 验证点：260px宽、100px高、灰色背景；靠右对齐，和原float:right一致 */
+.meuright {
+    width: 310px;
+    height: 100px;
+    background: #ffffff;
+    margin-left: 10px;
+    flex-shrink: 0;
+    display: flex; /* 仅用于居中内层ul */
+    align-items: center; /* 垂直居中ul */
+    justify-content: center; /* 水平居中ul */
+    padding: 0 5px;
+}
+
+.meuright-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; /* 自动换行（核心） */
+    gap: 8px; /* 替代li的margin，统一控制li间距（水平+垂直） */
+    width: 310px;
+    justify-content: center;
+}
+
+.meuright-list li {
+    width: 90px;
+    height: 30px;
+    background: #fff;
+    color: #61666d;
+    border-radius: 5px;
+    text-align: center;
+    display: flex; /* 使用Flex布局，方便图标+文字排列 */
+    align-items: center; /* 图标+文字垂直居中 */
+    justify-content: center; /* 图标+文字水平居中 */
+    padding: 0 8px 0 8px;
+    box-sizing: border-box; /* 保证padding不超出li宽度 */
+    background-position: 5px center; /* 图标在左侧5px位置，垂直居中 */
+    background-size: 24px 24px; /* 图标大小，可按需调整 */
+    white-space: nowrap;
+}
+
+.meuright-list li .li-icon {
+    width: 20px; /* 图标大小 */
+    height: 20px;
+    margin-right: 3px; /* SVG和文字的间距 */
+    flex-shrink: 0; /* 锁定图标大小，不被压缩 */
+    display: inline-block; /* 确保横排 */
+}
+
+/* ========== center 模块 ========== */
+/* 验证点：1520px宽、500px高、橙色背景、上间距10px；左右分栏和原float一致 */
+.center {
+    width: 1520px;
+    background: #ffffff;
+    height: 500px;
+    margin-top: 10px; /* 保留原间距 */
+    display: flex;
+}
+
+/* ========== centerleft 模块 ========== */
+/* 轮播图 */
+.centerleft {
+    width: 600px;
+    height: 419px;
+    background: #ccc;
+    flex-shrink: 0; /* 锁定宽度 */
+    overflow: hidden;
+    position: relative;  /* 为子元素绝对定位做参考 */
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding-top: 10px;
+}
+
+.centerimg-text {
+    position: absolute;
+    bottom: 40px;
+    left: 15px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    z-index: 10;
+    transition: color 0.5s ease;
+}
+
+.centerimg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% * 9);  /* 9张：6张真实+2张复制（无缝） */
+    height: 100%;
+    display: flex;          /* 横向排列图片 */
+    transition: left 0.5s ease;  /* 切换动画，0.5秒过渡 */
+}
+
+.centerimg-item {
+    width: 600px;
+    height: calc(100%-40px);
+    display: flex;
+    align-self: flex-start;
+    position: relative;
+    z-index: 2;
+}
+.centerimg-item::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    backdrop-filter: blur(1px);
+    z-index: 3;
+    background: linear-gradient(
+        to top, 
+        rgba(0, 0, 0, 0.3), /* 底部（文字区域）不透明背景 */
+        rgba(0, 0, 0, 0)    /* 顶部（图片区域）透明，衔接图片 */
+    );
+}
+
+.centerimg-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 1;
+}
+
+.botton {
+    position: absolute;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #c9c9c9;
+    font-size: 18px;
+    line-height: 36px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    z-index: 10;
+    border-radius: 30%;
+}
+
+.botton:hover {
+    background: rgba(75, 74, 74, 0.438);
+}
+
+.botton-left {
+    left: 500px;
+    right: 50px;
+}
+
+.botton-right {
+    right: 15px;
+}
+
+.centerimg-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dot.active {
+    background: #fff;
+    transform: scale(1.2);   /* 选中的圆点放大 */
+}
+
+/* ========== centerul 模块 ========== */
+.centerul {
+      width: 910px;          
+      height: 500px;         
+      display: flex;         
+      flex-wrap: wrap;       
+      gap: 10px;                      
+      /* border: 1px solid #ccc; */
+      box-sizing: border-box;
+      margin: 0 auto;     
+      overflow: hidden;      
+      /* 内部内容向上对齐的属性（保留） */
+      align-content: flex-start; 
+      align-items: flex-start;   
+}
+
+.card-item {
+      /* 宽度计算：总宽度 - 2个间距（3个卡片有2个间距），均分3列 */
+      width: calc((100% - 2 * 10px) / 3);
+      /* 高度计算：总高度 - 1个行间距（2行有1个间距），均分2行 */
+      display: flex;         /* 卡片内部仍为上下布局 */
+      flex-direction: column;
+      gap: 5px;              /* 卡片内图片和文字的间距 */
+      box-sizing: border-box;
+}
+
+/* 卡片内图片区域 */
+.box1 {
+      position: relative;
+      flex: 1;               /* 图片区域占卡片剩余高度，适配高度 */
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .box1 img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;     /* 图片等比填充，不拉伸变形 */
+    }
+
+.box1::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* 定位在容器底部 */
+  height: 30px; /* 模糊区域高度
+
+  /* 核心：渐变遮罩 */
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); /* 渐变遮罩（颜色可改） */
+}
+
+    /* 图片左下文字（拆分+Flex间距） */
+    .text-left-bottom {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      margin: 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      text-shadow: 0 0 3px #000;
+      display: flex;
+      gap: 20px;             /* 替代&nbsp;的间距 */
+      align-items: center;
+      z-index: 10;
+    }
+
+    /* 图片右下文字 */
+    .text-right-bottom {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      margin: 0;
+      color: #fff;
+      font-size: 12px;
+      text-shadow: 0 0 3px #000;
+      z-index: 10;
+    }
+
+    /* 卡片内文字区域 */
+    .box2 {
+      flex: none;
+      padding: 5px 8px;
+    }
+    /* 标题文字（适配小卡片） */
+    .title-text {
+      margin: 0 0 15px 0;
+      line-height: 1.4;
+      color: #2c3e50;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;   /* 文字不换行，避免超出 */
+      overflow: hidden;      /* 超出隐藏 */
+      text-overflow: ellipsis;/* 超出显示省略号 */
+    }
+    /* 发布者文字（适配小卡片） */
+    .publisher-text {
+      margin: 0;
+      line-height: 1.4;
+      color: #7f8c8d;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+/* ========== mainul 模块 ========== */
+.mainul {
+      width: 1520px;          /* 固定宽度1520px */
+      display: flex;          /* Flex布局 */
+      flex-wrap: wrap;        /* 自动换行（支持无限添加卡片） */
+      gap: 10px;              /* 卡片间水平/垂直间距（可自定义） */
+      box-sizing: border-box; /* 边框/内边距计入总宽度 */
+      margin: 0 auto;         /* 页面水平居中，顶部贴边 */
+      overflow: hidden;       /* 防止内容溢出（可选） */
+      /* 内容向上对齐，新增卡片始终从顶部开始排列 */
+      align-content: flex-start;
+      align-items: flex-start;
+      /* 可选：添加最小高度，避免空容器看不见 */
+      min-height: 300px;
+    }
+
+/* 单个卡片 - 一行5个的宽度计算 */
+    .mainul-item {
+      /* 宽度公式：(总宽度 - (5-1)*间距)/5 → 5个卡片有4个水平间距 */
+      width: calc((100% - 4 * 10px) / 5);
+      display: flex;
+      flex-direction: column; /* 卡片内上下布局 */
+      gap: 5px;               /* 图片和文字的间距 */
+      box-sizing: border-box;
+      /* 可选：最小高度保证卡片整齐，避免内容过短 */
+      min-height: 220px;
+    }
+
+    /* 卡片内图片区域 */
+    .box3 {
+      position: relative;
+      flex: 1;               /* 图片区域占满卡片剩余高度 */
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .box3 img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;     /* 图片等比填充，不拉伸 */
+    }
+
+    .box3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* 定位在容器底部 */
+  height: 30px; /* 模糊区域高度
+  
+  /* 核心：模糊效果 + 渐变遮罩（从实色到透明，增强模糊过渡） */
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); /* 渐变遮罩（颜色可改） */
+}
+
+    /* 图片左下文字（Flex间距，无&nbsp;） */
+    .text-left-bottom {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      margin: 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      text-shadow: 0 0 3px #000;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* 图片右下文字 */
+    .text-right-bottom {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      margin: 0;
+      color: #fff;
+      font-size: 12px;
+      text-shadow: 0 0 3px #000;
+    }
+
+    /* 卡片内文字区域 */
+    .box4 {
+      flex: none;
+      padding: 5px 8px;
+    }
+
+    /* 标题文字 - 支持分行 */
+    .title-text {
+      margin: 0 0 15px 0;
+      line-height: 1.4;
+      color: #2c3e50;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;   /* 文字不换行，避免超出 */
+      overflow: hidden;      /* 超出隐藏 */
+      text-overflow: ellipsis;/* 超出显示省略号 */
+    }
+
+    /* 发布者文字 - 单行省略 */
+    .publisher-text {
+      margin: 0;
+      line-height: 1.4;
+      color: #7f8c8d;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    
